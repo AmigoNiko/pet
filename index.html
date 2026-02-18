@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Моето Виртуално Кученце</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vh: 1vh;
+        }
+        body {
+            font-family: 'Rubik', sans-serif;
+            background: #fff5f7;
+            overflow: hidden; /* Prevent bounce scrolling */
+            height: 100vh;
+            height: calc(var(--vh, 1vh) * 100);
+            width: 100vw;
+        }
+        .font-playful {
+            font-family: 'Pangolin', cursive;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+        @keyframes happy-jump {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            20% { transform: translateY(-30px) scale(1.05) rotate(5deg); }
+            40% { transform: translateY(0px) scale(1.15, 0.85); }
+            60% { transform: translateY(-30px) scale(1.05) rotate(-5deg); }
+            80% { transform: translateY(0px) scale(1.15, 0.85); }
+        }
+        .animate-happy-jump {
+            animation: happy-jump 1s ease-in-out infinite;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px) rotate(-2deg); }
+            75% { transform: translateX(4px) rotate(2deg); }
+        }
+        @keyframes tail-wag {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(25deg); }
+        }
+        .wag-tail {
+            transform-origin: bottom left;
+            animation: tail-wag 0.3s ease-in-out infinite;
+        }
+
+        /* Action Effects */
+        @keyframes ball-toss {
+            0% { transform: translate(-150px, -100px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            80% { transform: translate(0px, 0px) rotate(360deg); opacity: 1; }
+            100% { transform: translate(0px, 0px) scale(0); opacity: 0; }
+        }
+        .animate-ball {
+            animation: ball-toss 0.8s ease-out forwards;
+        }
+
+        @keyframes bone-drop {
+            0% { transform: translateY(-200px) rotate(0deg); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(0px) rotate(720deg) scale(0); opacity: 0; }
+        }
+        .animate-bone {
+            animation: bone-drop 1s bounce forwards;
+        }
+
+        @keyframes bubbles {
+            0% { transform: translateY(50px) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+        }
+        .animate-bubble {
+            animation: bubbles 1.5s ease-out infinite;
+        }
+
+        /* Custom scrollbar for mobile */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        .safe-area-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="flex items-center justify-center">
+    <div id="root" class="w-full h-full max-w-lg mx-auto"></div>
+    <script>
+        // Adjust VH for mobile browsers
+        const setVh = () => {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        };
+        window.addEventListener('resize', setVh);
+        setVh();
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
